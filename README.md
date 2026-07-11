@@ -1,16 +1,169 @@
-# React + Vite
+# 🏗️ ATARAXIA ERP
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema web de gestión de inventario y logística para **ATARAXIA Constructora S.A.C.**
 
-Currently, two official plugins are available:
+Proyecto desarrollado con React + Vite como parte del desarrollo del ERP para la gestión de materiales, proyectos y movimientos logísticos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+# Características
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Actualmente el sistema incluye:
 
-## Expanding the ESLint configuration
+- 📦 Gestión de Inventario
+- 🚚 Gestión Logística
+- 📊 Reportes
+- 🏗️ Gestión de Proyectos
+- Dashboard administrativo
+- KPIs en tiempo real
+- Registro de materiales
+- Registro de movimientos
+- Exportación PDF
+- Exportación Excel
+- Filtros dinámicos
+- Tablas paginadas
+- Gráficos estadísticos
+- Componentes reutilizables
+- Diseño Responsive
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+# Tecnologías
+
+- React
+- Vite
+- React Router
+- React Context API
+- JavaScript (ES6)
+- CSS3
+- jsPDF
+- jspdf-autotable
+- XLSX
+- Lucide React
+
+---
+
+# Estructura
+
+```
+src/
+│
+├── assets/
+├── components/
+│   ├── layout/
+│   └── ui/
+│
+├── context/
+├── hooks/
+├── pages/
+│   ├── inventory/
+│   ├── logistics/
+│   ├── projects/
+│   └── reports/
+│
+├── routes/
+├── services/
+└── App.jsx
+```
+
+---
+
+# Módulos
+
+## Inventario
+
+- Registrar materiales
+- Editar materiales
+- Eliminar materiales
+- Control de stock
+- Búsquedas
+- Filtros
+
+---
+
+## Logística
+
+- Registro de entradas
+- Registro de salidas
+- Historial de movimientos
+- Kardex
+- Flujo de existencias
+
+---
+
+## Proyectos
+
+- Administración de proyectos
+- Estado de avance
+- Responsables
+- Progreso de ejecución
+
+---
+
+## Reportes
+
+- Reportes PDF
+- Reportes Excel
+- Indicadores
+- Estadísticas
+- Historial de reportes
+
+---
+
+# Instalación
+
+```bash
+git clone https://github.com/TU-USUARIO/ProyectoAtaraxia.git
+```
+
+Entrar al proyecto
+
+```bash
+cd ProyectoAtaraxia
+```
+
+Instalar dependencias
+
+```bash
+npm install
+```
+
+Ejecutar
+
+```bash
+npm run dev
+```
+
+---
+
+# Estado del proyecto
+
+🚧 En desarrollo.
+
+Actualmente se encuentra implementando las funcionalidades CRUD y la integración con la base de datos.
+
+---
+
+# Próximas mejoras
+
+- Autenticación
+- Roles de usuario
+- Base de datos
+- API REST
+- Dashboard en tiempo real
+- Notificaciones
+- Auditoría
+- Gestión documental
+- Gestión de proveedores
+
+---
+
+# Autor
+
+**Renso Abel Rivas Miranda**
+
+Ingeniería de Sistemas e Informática
+
+Universidad Continental
+
+2026

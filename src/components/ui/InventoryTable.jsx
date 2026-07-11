@@ -1,153 +1,115 @@
-export default function InventoryTable() {
-  const materials = [
-    {
-      code: "MAT-001",
-      name: 'Varilla Corrugada 1/2"',
-      category: "Estructurales",
-      stock: "450 UND",
-      location: "Almacén Central A-12",
-      status: "Disponible",
-    },
-    {
-      code: "MAT-042",
-      name: "Cemento Portland Tipo I",
-      category: "Estructurales",
-      stock: "15 BLS",
-      location: "Silo Exterior Norte",
-      status: "Crítico",
-    },
-    {
-      code: "MAT-105",
-      name: "Cable THW N°12 Azul",
-      category: "Eléctricos",
-      stock: "85 MTS",
-      location: "Almacén B-04",
-      status: "Bajo",
-    },
-    {
-      code: "MAT-218",
-      name: 'Tubo PVC Presión 1/2"',
-      category: "Sanitarios",
-      stock: "120 UND",
-      location: "Patio de Materiales",
-      status: "Disponible",
-    },
-  ];
+import { Pencil, Trash2 } from "lucide-react";
 
-  const getBadge = (status) => {
-    switch (status) {
-      case "Disponible":
-        return "bg-green-100 text-green-700";
-      case "Crítico":
-        return "bg-red-100 text-red-600";
-      case "Bajo":
-        return "bg-orange-100 text-orange-600";
-      default:
-        return "bg-gray-100 text-gray-600";
-    }
-  };
+const badgeStyles = {
+  Disponible: "bg-emerald-100 text-emerald-700",
+  Crítico: "bg-rose-100 text-rose-600",
+  Bajo: "bg-orange-100 text-orange-700",
+};
+
+export default function InventoryTable({ materials, onEdit, onDelete, page, pageCount, onPageChange, startIndex, totalCount }) {
+  const firstItem = totalCount === 0 ? 0 : startIndex + 1;
+  const lastItem = startIndex + materials.length;
+  const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1).slice(0, 5);
 
   return (
-    <div className="bg-white rounded-xl border overflow-hidden mt-6">
-
-      <table className="w-full">
-
-        <thead className="bg-[#233554] text-white">
+    <div className="mt-6 overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-sm">
+      <table className="w-full border-collapse">
+        <thead className="bg-slate-900 text-left text-xs uppercase tracking-[0.18em] text-slate-100">
           <tr>
-            <th className="text-left px-6 py-4">Código</th>
-            <th className="text-left px-6 py-4">Material</th>
-            <th className="text-left px-6 py-4">Categoría</th>
-            <th className="text-left px-6 py-4">Stock</th>
-            <th className="text-left px-6 py-4">Ubicación</th>
-            <th className="text-left px-6 py-4">Estado</th>
-            <th className="text-center px-6 py-4">Acciones</th>
+            <th className="px-6 py-4">Código</th>
+            <th className="px-6 py-4">Material</th>
+            <th className="px-6 py-4">Categoría</th>
+            <th className="px-6 py-4">Stock</th>
+            <th className="px-6 py-4">Ubicación</th>
+            <th className="px-6 py-4">Estado</th>
+            <th className="px-6 py-4 text-center">Acciones</th>
           </tr>
         </thead>
 
         <tbody>
-          {materials.map((item) => (
-            <tr
-              key={item.code}
-              className="border-b hover:bg-gray-50"
-            >
-              <td className="px-6 py-5 font-semibold">
-                {item.code}
-              </td>
-
-              <td className="px-6 py-5">
-                {item.name}
-              </td>
-
-              <td className="px-6 py-5">
-                {item.category}
-              </td>
-
-              <td className="px-6 py-5 font-semibold">
-                {item.stock}
-              </td>
-
-              <td className="px-6 py-5">
-                {item.location}
-              </td>
-
-              <td className="px-6 py-5">
-                <span
-                  className={`
-                    px-3
-                    py-1
-                    rounded-full
-                    text-xs
-                    font-semibold
-                    ${getBadge(item.status)}
-                  `}
-                >
-                  {item.status}
-                </span>
-              </td>
-
-              <td className="px-6 py-5 text-center text-xl cursor-pointer">
-                ⋮
+          {materials.length === 0 ? (
+            <tr>
+              <td colSpan={7} className="px-6 py-10 text-center text-slate-500">
+                No se encontraron materiales para estos filtros.
               </td>
             </tr>
-          ))}
+          ) : (
+            materials.map((item) => (
+              <tr key={item.code} className="border-b last:border-b-0 hover:bg-slate-50">
+                <td className="px-6 py-5 font-semibold text-slate-900">{item.code}</td>
+                <td className="px-6 py-5 text-slate-700">{item.name}</td>
+                <td className="px-6 py-5 text-slate-600">{item.category}</td>
+                <td className="px-6 py-5 font-semibold text-slate-900">{item.stock}</td>
+                <td className="px-6 py-5 text-slate-600">{item.location}</td>
+                <td className="px-6 py-5">
+                  <span
+                    className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${badgeStyles[item.status] ?? "bg-slate-100 text-slate-600"}`}
+                  >
+                    {item.status}
+                  </span>
+                </td>
+                <td className="px-6 py-5 text-center">
+                  <div className="inline-flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label="Editar material"
+                      onClick={() => onEdit(item)}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
+                    >
+                      <Pencil size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Eliminar material"
+                      onClick={() => onDelete(item.code)}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))
+          )}
         </tbody>
-
       </table>
 
-      {/* Footer */}
-
-      <div className="flex justify-between items-center px-6 py-4 border-t">
-
-        <span className="text-sm text-gray-500">
-          Mostrando 1 - 4 de 150 materiales registrados
+      <div className="flex flex-col gap-4 border-t border-slate-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <span className="text-sm text-slate-500">
+          Mostrando {firstItem} - {lastItem} de {totalCount} materiales registrados
         </span>
 
-        <div className="flex gap-2">
-
-          <button className="w-8 h-8 border rounded">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => onPageChange(Math.max(1, page - 1))}
+            className="h-10 w-10 rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
             {"<"}
           </button>
 
-          <button className="w-8 h-8 bg-orange-500 text-white rounded">
-            1
-          </button>
+          {pageNumbers.map((pageNumber) => (
+            <button
+              key={pageNumber}
+              type="button"
+              onClick={() => onPageChange(pageNumber)}
+              className={`h-10 min-w-[40px] rounded-2xl border px-4 text-sm font-semibold ${pageNumber === page ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-100"}`}
+            >
+              {pageNumber}
+            </button>
+          ))}
 
-          <button className="w-8 h-8 border rounded">
-            2
-          </button>
-
-          <button className="w-8 h-8 border rounded">
-            3
-          </button>
-
-          <button className="w-8 h-8 border rounded">
+          <button
+            type="button"
+            disabled={page >= pageCount}
+            onClick={() => onPageChange(Math.min(pageCount, page + 1))}
+            className="h-10 w-10 rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
             {">"}
           </button>
-
         </div>
-
       </div>
-
     </div>
   );
 }

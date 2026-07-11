@@ -7,9 +7,28 @@ import {
   LogOut,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 export default function Sidebar() {
+  const menuClass = ({ isActive }) =>
+    `
+    w-full
+    flex
+    items-center
+    gap-3
+    px-4
+    py-3
+    rounded-lg
+    border-2
+    transition-all
+    duration-200
+    ${
+      isActive
+        ? "bg-orange-600 text-white border-orange-600"
+        : "bg-white text-gray-700 border-transparent hover:border-orange-500 hover:bg-orange-50"
+    }
+  `;
+
   return (
     <aside className="w-64 bg-white border-r flex flex-col">
 
@@ -27,77 +46,25 @@ export default function Sidebar() {
       {/* Menú */}
       <nav className="flex-1 p-4 space-y-2">
 
-        <Link
-          to="/inventory"
-          className="
-            w-full
-            flex
-            items-center
-            gap-3
-            bg-orange-600
-            text-white
-            px-4
-            py-3
-            rounded-lg
-          "
-        >
+        <NavLink to="/inventory" className={menuClass}>
           <Package size={18} />
           Inventario
-        </Link>
+        </NavLink>
 
-        <Link
-          to="/projects"
-          className="
-            w-full
-            flex
-            items-center
-            gap-3
-            px-4
-            py-3
-            text-gray-700
-            hover:bg-gray-100
-            rounded-lg
-          "
-        >
+        <NavLink to="/projects" className={menuClass}>
           <Building2 size={18} />
           Proyectos
-        </Link>
+        </NavLink>
 
-        <Link
-          to="/logistics"
-          className="
-            w-full
-            flex
-            items-center
-            gap-3
-            px-4
-            py-3
-            text-gray-700
-            hover:bg-gray-100
-            rounded-lg
-          "
-        >
+        <NavLink to="/logistics" className={menuClass}>
           <Truck size={18} />
           Logística
-        </Link>
+        </NavLink>
 
-        <Link
-          to="/reports"
-          className="
-            w-full
-            flex
-            items-center
-            gap-3
-            px-4
-            py-3
-            text-gray-700
-            hover:bg-gray-100
-            rounded-lg
-          "
-        >
+        <NavLink to="/reports" className={menuClass}>
           <BarChart3 size={18} />
           Reportes
-        </Link>
+        </NavLink>
 
       </nav>
 
